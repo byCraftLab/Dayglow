@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>今日小仪表盘</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800&family=ZCOOL+KuaiLe&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f9f5ee; --card:#fdfaf5; --soft:#f4eee3; --line:#ece4d5;
+  --text:#584d41; --muted:#a39884;
+  --hero:#f6eedb; --hero-line:#eadfc4;
+  --peach:#f3e1d6; --sage:#e6ebdc; --sky:#e3eaec; --pink:#f3e4e2;
+  --accent:#d8b9a4; --accent-deep:#b18d77;
+  --r:26px;
+  --font:"Nunito","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  --cute:"ZCOOL KuaiLe","Nunito","PingFang SC","Microsoft YaHei",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.6;padding:28px 16px 56px}
+.wrap{max-width:980px;margin:0 auto;display:grid;gap:18px}
+:focus-visible{outline:2px solid var(--accent-deep);outline-offset:2px}
+svg{display:block}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:var(--r);padding:22px}
+.title{font-family:var(--cute);font-size:18px;margin-bottom:14px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center;background:var(--hero);border-color:var(--hero-line)}
+.hero .hi{font-size:14px;color:var(--accent-deep);font-weight:700}
+.hero h1{font-family:var(--cute);font-size:34px;font-weight:400;line-height:1.25;margin:2px 0}
+.hero .sub{font-size:14px;color:#98896a}
+.day-bar{margin-top:12px;height:8px;background:#fbf6e8;border-radius:99px;overflow:hidden;max-width:280px}
+.day-bar i{display:block;height:100%;background:var(--accent);border-radius:99px;width:0}
+.day-cap{font-size:12px;color:#98896a;margin-top:4px}
+.face{margin-bottom:6px}
+
+/* weather now */
+.now{background:var(--card);border:1.5px solid var(--hero-line);border-radius:24px;padding:16px 18px;min-width:230px}
+.now-top{display:flex;align-items:center;gap:12px}
+.now .t{font-family:var(--cute);font-size:32px;line-height:1.1}
+.now .d{font-size:13px;color:var(--muted)}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:12px}
+.stats div{background:var(--soft);border-radius:12px;padding:5px 10px;font-size:12px;color:var(--muted)}
+.stats b{display:block;color:var(--text);font-size:13px}
+.cityline{margin-top:10px;font-size:12px;color:var(--muted)}
+.link{background:none;border:none;color:var(--accent-deep);font:inherit;font-size:12px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.tip{margin-top:8px;font-size:12px;background:var(--pink);border-radius:99px;padding:3px 12px;display:inline-block}
+.err{margin-top:8px;font-size:12px;color:#a2705f}
+
+.grid{display:grid;grid-template-columns:1.1fr .9fr;gap:18px}
+.stack{display:grid;gap:18px;align-content:start}
+
+/* horoscope */
+select{font:inherit;font-size:13px;font-weight:700;color:var(--text);background:var(--soft);border:1.5px solid var(--line);border-radius:99px;padding:5px 12px;cursor:pointer}
+.sign{display:flex;align-items:center;gap:14px;margin-bottom:12px}
+.sign .em{width:52px;height:52px;border-radius:50%;background:var(--pink);display:grid;place-items:center;font-family:var(--cute);font-size:22px;color:var(--accent-deep);flex-shrink:0}
+.summary{font-size:15px}
+.stars{display:grid;grid-template-columns:1fr 1fr;gap:8px 18px;margin:14px 0}
+.stars div{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--muted)}
+.pips{display:flex;gap:4px}
+.pips i{width:9px;height:9px;border-radius:50%;background:var(--line)}
+.pips i.on{background:var(--accent)}
+.lucky{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+.lucky>div{background:var(--soft);border-radius:18px;padding:10px 8px;text-align:center}
+.lucky small{display:block;font-size:11px;color:var(--muted)}
+.lucky strong{font-size:14px}
+.dot{width:26px;height:26px;border-radius:50%;margin:0 auto 4px;border:2px solid #fff;box-shadow:0 0 0 1.5px var(--line);display:grid;place-items:center;font-size:13px;font-weight:800;color:var(--text)}
+.advice{background:var(--sage);border-radius:18px;padding:12px 16px;font-size:14px}
+.advice b{color:#7d8a6c;margin-right:6px}
+
+/* week list */
+.week{display:grid;gap:6px}
+.day{display:grid;grid-template-columns:48px 28px 1fr auto 78px;align-items:center;gap:10px;background:var(--soft);border-radius:16px;padding:8px 12px;font-size:13px}
+.day.today{background:var(--peach)}
+.day .dn{font-weight:800}
+.day .ds{color:var(--muted)}
+.day .rn{font-size:12px;color:var(--muted);min-width:34px;text-align:right}
+.day .tp{text-align:right;font-weight:800;font-variant-numeric:tabular-nums}
+.day .tp span{color:var(--muted);font-weight:500}
+.src{font-size:11px;color:var(--muted);font-family:var(--font)}
+.ico{color:var(--accent-deep)}
+
+/* todo */
+.ring{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:800;background:conic-gradient(var(--accent) var(--p,0%),var(--soft) 0)}
+.ring span{background:var(--card);width:42px;height:42px;border-radius:50%;display:grid;place-items:center}
+form{display:flex;gap:8px;margin-bottom:12px}
+input[type=time],input[type=text]{font:inherit;font-size:14px;color:var(--text);background:var(--soft);border:1.5px solid var(--line);border-radius:16px;padding:8px 12px}
+input[type=text]{flex:1;min-width:0}
+input[type=time]{width:104px}
+.add{font:inherit;font-weight:800;background:var(--accent);color:#fff;border:none;border-radius:16px;padding:8px 16px;cursor:pointer}
+.add:hover{background:var(--accent-deep)}
+ul{list-style:none;display:grid;gap:8px}
+li{display:flex;align-items:center;gap:10px;background:var(--soft);border-radius:18px;padding:10px 12px}
+li.done .tx{text-decoration:line-through;color:var(--muted)}
+li input{width:20px;height:20px;accent-color:var(--accent-deep);cursor:pointer}
+.tm{font-size:12px;font-weight:800;background:var(--card);border-radius:99px;padding:2px 9px}
+.tx{flex:1;font-size:14px;word-break:break-word}
+.x{background:none;border:none;color:var(--muted);font-size:18px;cursor:pointer;border-radius:50%;width:26px;height:26px}
+.x:hover{background:var(--card)}
+.empty{text-align:center;color:var(--muted);font-size:13px;padding:14px 0}
+.empty[hidden],.tip[hidden],.err[hidden]{display:none}
+.foot{text-align:center;font-size:12px;color:var(--muted)}
+@media(max-width:820px){.grid{grid-template-columns:1fr}.hero{grid-template-columns:1fr}.now{justify-self:start;width:100%;max-width:340px}}
+@media(max-width:420px){.day{grid-template-columns:40px 26px 1fr 70px}.day .rn{display:none}.lucky{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="card hero">
+  <div>
+    <svg class="face" width="46" height="34" viewBox="0 0 46 34" aria-hidden="true">
+      <path d="M12 30a9 9 0 0 1-1-17.9A12 12 0 0 1 34 10a10 10 0 0 1 1 20z" fill="#fbf6e8" stroke="#d8b9a4" stroke-width="1.5"/>
+      <circle cx="17" cy="21" r="1.6" fill="#584d41"/><circle cx="27" cy="21" r="1.6" fill="#584d41"/>
+      <circle cx="13.5" cy="24" r="2.2" fill="#f0cfc4" opacity=".8"/><circle cx="30.5" cy="24" r="2.2" fill="#f0cfc4" opacity=".8"/>
+      <path d="M20 24.5q2 2 4 0" fill="none" stroke="#584d41" stroke-width="1.3" stroke-linecap="round"/>
+    </svg>
+    <div class="hi" id="greet"></div>
+    <h1 id="date"></h1>
+    <div class="sub" id="sub"></div>
+    <div class="day-bar"><i id="dayBar"></i></div>
+    <div class="day-cap" id="dayCap"></div>
+  </div>
+
+  <div class="now">
+    <div class="now-top">
+      <div id="nowIc"></div>
+      <div><div class="t" id="nowT">--°C</div><div class="d" id="nowD">获取天气中…</div></div>
+    </div>
+    <div class="stats">
+      <div>体感<b id="sFeel">--</b></div>
+      <div>湿度<b id="sHum">--</b></div>
+      <div>风速<b id="sWind">--</b></div>
+      <div>降雨概率<b id="sRain">--</b></div>
+    </div>
+    <div class="cityline"><span id="city"></span> <button class="link" id="cityBtn" type="button">换城市</button></div>
+    <div class="tip" id="wxTip" hidden></div>
+    <div class="err" id="wxErr" hidden></div>
+  </div>
+</header>
+
+<main class="grid">
+  <div class="stack">
+    <section class="card">
+      <div class="row title">
+        <span>今日运势</span>
+        <select id="zodiac" aria-label="选择星座"></select>
+      </div>
+      <div class="sign"><div class="em" id="signEm"></div><p class="summary" id="summary"></p></div>
+      <div class="stars" id="stars"></div>
+      <div class="lucky">
+        <div><div class="dot" id="dot"></div><small>幸运色</small><strong id="lcName"></strong></div>
+        <div><div class="dot" style="background:var(--hero)" id="lnum"></div><small>幸运数字</small><strong id="lnumTxt"></strong></div>
+        <div><div class="dot" style="background:var(--sky)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#584d41" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><small>好运时段</small><strong id="ltime"></strong></div>
+      </div>
+      <div class="advice"><b>今日建议</b><span id="advice"></span></div>
+    </section>
+
+    <section class="card">
+      <div class="row title"><span>一周天气</span><span class="src" id="src"></span></div>
+      <div class="week" id="week"></div>
+    </section>
+  </div>
+
+  <section class="card">
+    <div class="row title">
+      <span>今日行程</span>
+      <div class="ring" id="ring"><span id="ringTx">0/0</span></div>
+    </div>
+    <form id="form">
+      <input type="time" id="tIn" value="09:30" aria-label="时间" />
+      <input type="text" id="xIn" placeholder="写下一件小事…" maxlength="60" required />
+      <button class="add" type="submit">添加</button>
+    </form>
+    <ul id="list"></ul>
+    <div class="empty" id="empty" hidden>今天还是空白的，加一件想做的小事吧</div>
+  </section>
+</main>
+
+<p class="foot">数据保存在本机浏览器 · 行程每天自动换新页</p>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const WD=["日","一","二","三","四","五","六"];
+const pad=n=>String(n).padStart(2,"0");
+const store={
+  get:(k,f)=>{try{const v=localStorage.getItem(k);return v===null?f:JSON.parse(v)}catch(e){return f}},
+  set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+};
+const now=new Date(), Y=now.getFullYear(), M=now.getMonth()+1, D=now.getDate();
+const todayKey=`${Y}-${pad(M)}-${pad(D)}`;
+const doy=Math.floor((new Date(Y,M-1,D)-new Date(Y,0,0))/864e5);
+
+/* ---------- 日期与进度 ---------- */
+function paintTime(){
+  const t=new Date();
+  if(`${t.getFullYear()}-${pad(t.getMonth()+1)}-${pad(t.getDate())}`!==todayKey){location.reload();return}
+  const h=t.getHours();
+  $("greet").textContent=h<6?"夜深了，早点休息":h<11?"早安，慢慢开始":h<14?"午安，记得吃饭":h<18?"下午好，喝口水":"晚上好，放松一下";
+  const p=Math.min(100,Math.round((h*60+t.getMinutes())/14.4));
+  $("dayBar").style.width=p+"%";
+  $("dayCap").textContent=`今天已经过去 ${p}%`;
+}
+$("date").textContent=`${M}月${D}日 星期${WD[now.getDay()]}`;
+$("sub").textContent=`${Y}年 · 今年第 ${doy} 天`;
+paintTime(); setInterval(paintTime,60000);
+
+/* ---------- 星座运势 ---------- */
+const SIGNS=[["aries","白羊座","白"],["taurus","金牛座","金"],["gemini","双子座","双"],["cancer","巨蟹座","蟹"],["leo","狮子座","狮"],["virgo","处女座","处"],["libra","天秤座","秤"],["scorpio","天蝎座","蝎"],["sagittarius","射手座","射"],["capricorn","摩羯座","摩"],["aquarius","水瓶座","瓶"],["pisces","双鱼座","鱼"]];
+const SUMMARY=["思路很清晰，适合把拖着的小事一件件收尾。","人缘柔软顺畅，一句温柔的话会带来好回应。","行动力回升，犹豫的计划今天可以先迈一小步。","适合慢下来照顾自己，留白会让判断更准。","表达顺滑，分享想法或约朋友小聚都很合适。","对细节特别敏锐，整理和复盘会有小惊喜。","灵感很多，先记下来，晚点再筛选。","今天适合做决定，直觉比反复纠结更可靠。"];
+const COLORS=[["奶油黄","#f3e6bd"],["薄荷绿","#d3e5d6"],["蜜桃粉","#f2d9cc"],["雾霾蓝","#d0dde5"],["燕麦驼","#e3d5bc"],["藕荷紫","#e0d6e6"],["柠檬奶","#f1edc8"],["樱花粉","#f1dcdd"]];
+const ADVICE=["先做最重要的一件事，剩下的都变轻松。","午后散步十分钟，让脑袋放个假。","整理桌面或相册，心情会跟着清爽。","拿不准的选择，选让自己更轻松的。","喝够水，给自己一杯喜欢的饮品。","睡前写下今天值得开心的两件小事。","少看一会儿手机，多看看窗外。","对自己说声辛苦了，再继续。"];
+function rnd(seed,n){let x=Math.sin(seed*12.9898+78.233)*43758.5453;x-=Math.floor(x);return Math.floor(x*n)%n}
+const sel=$("zodiac");
+SIGNS.forEach(s=>sel.add(new Option(s[1],s[0])));
+const savedZ=store.get("dash_zodiac","libra");
+sel.value=SIGNS.some(s=>s[0]===savedZ)?savedZ:"libra";
+function renderHoroscope(){
+  store.set("dash_zodiac",sel.value);
+  const i=SIGNS.findIndex(s=>s[0]===sel.value), seed=(Y*400+doy)*13+i*7;
+  $("signEm").textContent=SIGNS[i][2];
+  $("summary").textContent=SUMMARY[rnd(seed,SUMMARY.length)];
+  $("stars").innerHTML=["综合","爱情","事业","财运"].map((n,j)=>{
+    const s=3+rnd(seed+j*31,3);
+    return `<div>${n}<span class="pips" aria-label="${s} / 5">${[1,2,3,4,5].map(k=>`<i class="${k<=s?"on":""}"></i>`).join("")}</span></div>`;
+  }).join("");
+  const c=COLORS[rnd(seed+5,COLORS.length)];
+  $("dot").style.background=c[1]; $("lcName").textContent=c[0];
+  const num=1+rnd(seed+9,9); $("lnum").textContent=num; $("lnumTxt").textContent=num;
+  $("ltime").textContent=`${9+rnd(seed+11,11)}:00 左右`;
+  $("advice").textContent=ADVICE[rnd(seed+13,ADVICE.length)];
+}
+sel.onchange=renderHoroscope; renderHoroscope();
+
+/* ---------- 天气图标（线条 SVG，无 emoji） ---------- */
+const S='fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"';
+const P={
+  sun:'<circle cx="16" cy="16" r="5"/><path d="M16 4v3M16 25v3M4 16h3M25 16h3M7.5 7.5l2 2M22.5 22.5l2 2M7.5 24.5l2-2M22.5 9.5l2-2"/>',
+  cloud:'<path d="M9 24a5.5 5.5 0 0 1-.6-11A7.5 7.5 0 0 1 22.7 11.5 6 6 0 0 1 23 24z"/>',
+  part:'<circle cx="11" cy="10" r="3.5"/><path d="M11 2.5v1.500M3.5 10H5M5.7 4.7l1 1M16.3 4.7l-1 1"/><path d="M11 26a4.5 4.5 0 0 1-.4-9A6 6 0 0 1 22 15.500 5 5 0 0 1 23 26z"/>',
+  fog:'<path d="M9 17a5 5 0 0 1 .5-9.8A6.5 6.5 0 0 1 22 8.5 4.5 4.5 0 0 1 23 17z"/><path d="M6 21h20M9 25h14"/>',
+  drizzle:'<path d="M9 17a5 5 0 0 1 .5-9.8A6.5 6.5 0 0 1 22 8.5 4.5 4.5 0 0 1 23 17z"/><path d="M12 21v2M16 22v2M20 21v2"/>',
+  rain:'<path d="M9 17a5 5 0 0 1 .5-9.8A6.5 6.5 0 0 1 22 8.5 4.5 4.5 0 0 1 23 17z"/><path d="M11 20l-1 4M16 20l-1 4M21 20l-1 4"/>',
+  shower:'<circle cx="10" cy="8" r="3"/><path d="M10 2v1M4 8h1M5.7 3.7l.7.7M14.3 3.7l-.7.7"/><path d="M12 19a4.5 4.5 0 0 1-.4-9A6 6 0 0 1 23 9.5 4.5 4.5 0 0 1 24 19z"/><path d="M13 22l-1 3.5M18 22l-1 3.5M23 22l-1 3.5"/>',
+  snow:'<path d="M9 17a5 5 0 0 1 .5-9.8A6.5 6.5 0 0 1 22 8.5 4.5 4.5 0 0 1 23 17z"/><path d="M11 22h.01M16 24h.01M21 22h.01M13.5 26h.01M18.5 26h.01"/>',
+  storm:'<path d="M9 16a5 5 0 0 1 .5-9.8A6.5 6.5 0 0 1 22 7.5 4.5 4.5 0 0 1 23 16z"/><path d="M16 17l-3 5h4l-2 5"/>'
+};
+function icon(k,size){return `<svg class="ico" width="${size}" height="${size}" viewBox="0 0 32 32" ${S} aria-hidden="true">${P[k]}</svg>`}
+
+/* WMO 天气代码 → 图标 + 中文描述（覆盖全部代码） */
+const WMO={0:["sun","晴朗"],1:["sun","大致晴朗"],2:["part","局部多云"],3:["cloud","阴天"],
+  45:["fog","有雾"],48:["fog","雾凇"],51:["drizzle","小毛毛雨"],53:["drizzle","毛毛雨"],55:["drizzle","大毛毛雨"],
+  56:["drizzle","冻毛毛雨"],57:["drizzle","强冻毛毛雨"],61:["rain","小雨"],63:["rain","中雨"],65:["rain","大雨"],
+  66:["rain","冻雨"],67:["rain","强冻雨"],71:["snow","小雪"],73:["snow","中雪"],75:["snow","大雪"],77:["snow","雪粒"],
+  80:["shower","小阵雨"],81:["shower","阵雨"],82:["shower","强阵雨"],85:["snow","小阵雪"],86:["snow","强阵雪"],
+  95:["storm","雷暴"],96:["storm","雷暴伴冰雹"],99:["storm","强雷暴伴冰雹"]};
+const wx=c=>WMO[c]||["cloud","天气未知"];
+
+/* ---------- 天气 ---------- */
+let city=store.get("dash_city",null);
+if(!city||!city.name||typeof city.lat!=="number"||typeof city.lon!=="number") city={name:"Kajang",lat:2.9935,lon:101.7874};
+let reqId=0;
+
+function renderWeather(p,label){
+  $("nowIc").innerHTML=icon(p.k,48);
+  $("nowT").textContent=p.t; $("nowD").textContent=p.d;
+  $("sFeel").textContent=p.feel; $("sHum").textContent=p.hum; $("sWind").textContent=p.wind; $("sRain").textContent=p.rain;
+  $("wxTip").hidden=!p.tip; $("wxTip").textContent=p.tip||"";
+  $("src").textContent=label;
+  $("week").innerHTML=p.days.map((d,i)=>`
+    <div class="day${i?"":" today"}">
+      <span class="dn">${i?d.l:"今天"}</span>${icon(d.k,24)}
+      <span class="ds">${d.s}</span><span class="rn">${d.r}</span>
+      <span class="tp">${d.hi}° <span>/ ${d.lo}°</span></span>
+    </div>`).join("");
+}
+function emptyWeather(){
+  return {k:"cloud",t:"--°C",d:"暂无数据",feel:"--",hum:"--",wind:"--",rain:"--",tip:"",
+    days:Array.from({length:7},(_,i)=>({l:"周"+WD[new Date(now.getTime()+i*864e5).getDay()],k:"cloud",s:"--",r:"--",hi:"--",lo:"--"}))};
+}
+async function loadWeather(){
+  const id=++reqId;
+  $("city").textContent=city.name; $("wxErr").hidden=true;
+  const c=store.get("dash_wx",null), hit=c&&c.city===city.name&&c.data;
+  renderWeather(hit?c.data:emptyWeather(),hit?"上次更新":"加载中");
+  const ctl=new AbortController(), tm=setTimeout(()=>ctl.abort(),6000);
+  try{
+    const u=`https://api.open-meteo.com/v1/forecast?latitude=${city.lat}&longitude=${city.lon}`+
+      `&current=temperature_2m,apparent_temperature,relative_humidity_2m,wind_speed_10m,weather_code`+
+      `&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=auto`;
+    const r=await fetch(u,{signal:ctl.signal}); if(!r.ok) throw new Error(r.status);
+    const j=await r.json(); if(id!==reqId) return;
+    const cur=wx(j.current.weather_code), dy=j.daily, rain0=dy.precipitation_probability_max[0];
+    const hi0=Math.round(dy.temperature_2m_max[0]);
+    const data={k:cur[0],t:Math.round(j.current.temperature_2m)+"°C",d:`${cur[1]} · ${Math.round(dy.temperature_2m_min[0])}° - ${hi0}°`,
+      feel:Math.round(j.current.apparent_temperature)+"°C",hum:Math.round(j.current.relative_humidity_2m)+"%",
+      wind:Math.round(j.current.wind_speed_10m)+" km/h",rain:rain0==null?"--":rain0+"%",
+      tip:(rain0>=50?`降雨概率 ${rain0}%，记得带伞`:hi0>=33?"今天偏热，多喝水":""),
+      days:dy.time.slice(0,7).map((s,i)=>{const w=wx(dy.weather_code[i]),p=dy.precipitation_probability_max[i];
+        return {l:"周"+WD[new Date(s+"T00:00:00").getDay()],k:w[0],s:w[1],r:p==null?"--":p+"%",hi:Math.round(dy.temperature_2m_max[i]),lo:Math.round(dy.temperature_2m_min[i])}})};
+    renderWeather(data,"实时"); store.set("dash_wx",{city:city.name,data});
+  }catch(e){
+    if(id!==reqId) return;
+    $("wxErr").hidden=false; $("wxErr").textContent="天气获取失败，请检查网络后刷新页面";
+    $("src").textContent=hit?"上次更新":"离线";
+  }finally{clearTimeout(tm)}
+}
+$("cityBtn").onclick=async()=>{
+  const q=(prompt("输入城市英文名（如 Kuala Lumpur、Penang、Singapore）",city.name)||"").trim();
+  if(!q) return;
+  try{
+    const r=await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(q)}&count=1&language=zh`);
+    const j=await r.json();
+    if(j.results&&j.results[0]){const x=j.results[0];city={name:x.name,lat:x.latitude,lon:x.longitude};store.set("dash_city",city);loadWeather()}
+    else alert("没找到这个城市，换个拼写试试");
+  }catch(e){alert("网络不通，暂时无法切换城市")}
+};
+loadWeather();
+
+/* ---------- 今日行程（按日期分开保存） ---------- */
+const KEY="dash_todos_"+todayKey;
+let todos=store.get(KEY,[]); if(!Array.isArray(todos)) todos=[];
+function renderTodos(){
+  todos.sort((a,b)=>(a.time||"99:99").localeCompare(b.time||"99:99"));
+  const done=todos.filter(t=>t.done).length;
+  $("ringTx").textContent=`${done}/${todos.length}`;
+  $("ring").style.setProperty("--p",(todos.length?done/todos.length*100:0)+"%");
+  $("empty").hidden=todos.length>0;
+  const ul=$("list"); ul.innerHTML="";
+  todos.forEach(t=>{
+    const li=document.createElement("li"); li.className=t.done?"done":"";
+    li.innerHTML=`<input type="checkbox" ${t.done?"checked":""} aria-label="完成"><span class="tm"></span><span class="tx"></span><button class="x" type="button" aria-label="删除">×</button>`;
+    li.querySelector(".tm").textContent=t.time||"全天";
+    li.querySelector(".tx").textContent=t.text;
+    li.querySelector("input").onchange=e=>{t.done=e.target.checked;store.set(KEY,todos);renderTodos()};
+    li.querySelector(".x").onclick=()=>{todos=todos.filter(x=>x.id!==t.id);store.set(KEY,todos);renderTodos()};
+    ul.appendChild(li);
+  });
+}
+$("form").onsubmit=e=>{
+  e.preventDefault();
+  const text=$("xIn").value.trim(); if(!text) return;
+  todos.push({id:Date.now(),time:$("tIn").value,text,done:false});
+  $("xIn").value=""; store.set(KEY,todos); renderTodos();
+};
+renderTodos();
+</script>
+</body>
+</html>
